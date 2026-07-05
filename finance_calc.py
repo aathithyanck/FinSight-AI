@@ -61,6 +61,14 @@ def calculate_financial_score(
     emi_ratio = 0
     if income > 0:
         emi_ratio = (emi / income) * 100
+    
+
+    if score >= 80 and emi_ratio < 30:
+        loan_status = "Eligible ✅"
+    elif score >= 70 and emi_ratio < 40:
+        loan_status = "Review Required 🟡"
+    else:
+        loan_status = "Not Eligible ❌"
 
     return {
         "total_expense": total_expense,
@@ -70,4 +78,5 @@ def calculate_financial_score(
         "status": status,
         "risk": risk,
         "emi_ratio": emi_ratio,
+        "loan_status": loan_status,
     }
